@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="Zetrex Bot — moderation, tickets, levels, games and a complete server economy for Discord.">
+<title>Zetrex Bot ✨ | Your Discord, upgraded</title>
+<style>
+:root{--bg:#080c16;--panel:#101827;--panel2:#121e31;--line:rgba(160,190,255,.13);--text:#f4f7ff;--muted:#9aa9c2;--blue:#6d8dff;--cyan:#64e5ff;--purple:#a77bff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(69,91,190,.22),transparent 34%),radial-gradient(ellipse at 5% 35%,rgba(45,151,195,.10),transparent 28%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#07101e;font-size:21px;box-shadow:0 0 28px #6d8dff55}
+.navlinks{display:flex;gap:27px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:12px;font-weight:750;font-size:14px;border:1px solid var(--line);transition:.2s;cursor:pointer}.btn.primary{background:linear-gradient(110deg,#718cff,#56d8f5);color:#07101d;border:0;box-shadow:0 9px 30px #5b8cff33}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#ffffff08}
+.hero{padding:94px 0 76px;display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#a8c6ff;border:1px solid #789aff44;background:#789aff12;padding:8px 12px;border-radius:99px;font-size:12px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+h1{font-size:clamp(43px,6vw,72px);line-height:1.02;letter-spacing:-3px;margin:22px 0 18px}.gradient{background:linear-gradient(100deg,#fff 10%,#9fb5ff 52%,#69e4f4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:17px;line-height:1.8;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.fine{font-size:12px;color:#71809b;margin-top:18px}
+.bot-card{position:relative;padding:28px;border:1px solid #91aaff30;border-radius:26px;background:linear-gradient(145deg,#182743dd,#0d1525ee);box-shadow:0 25px 90px #0008;overflow:hidden}.bot-card:before{content:"";position:absolute;width:250px;height:250px;background:#688cff30;filter:blur(65px);right:-60px;top:-80px}.orb{width:105px;height:105px;border-radius:32px;background:linear-gradient(135deg,#819aff,#5ce1f3);display:grid;place-items:center;font-size:48px;color:#07101c;box-shadow:0 0 55px #73a5ff55;margin-bottom:24px;position:relative}.status{display:inline-flex;align-items:center;gap:7px;color:#83edb6;font-size:12px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:#58e39b;box-shadow:0 0 10px #58e39b}.bot-card h3{font-size:25px;margin:12px 0 7px}.bot-card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px;position:relative}.mini{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:13px}.mini b{display:block;font-size:18px}.mini span{color:var(--muted);font-size:11px}
+section{padding:65px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 34px}.kicker{color:#8ba8ff;text-transform:uppercase;letter-spacing:2px;font-weight:800;font-size:11px}.section-head h2{font-size:35px;letter-spacing:-1px;margin:10px 0}.section-head p{color:var(--muted);line-height:1.7;margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:linear-gradient(145deg,#121d30,#0d1422);border:1px solid var(--line);border-radius:18px;padding:23px;min-height:180px}.ico{width:42px;height:42px;border-radius:13px;background:#829aff19;border:1px solid #829aff30;display:grid;place-items:center;font-size:21px}.feature h3{margin:17px 0 8px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.command-box{border:1px solid var(--line);background:#0e1727;border-radius:20px;overflow:hidden}.tabs{display:flex;gap:7px;padding:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;font:inherit;font-size:12px;cursor:pointer}.tab.active{background:#789aff20;color:#c7d5ff;border-color:#789aff44}.cmd-content{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmd{padding:12px 14px;border-radius:11px;background:#ffffff06;border:1px solid #ffffff0a}.cmd code{color:#9cb4ff;font-size:13px}.cmd span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.cta{border:1px solid #8da7ff35;border-radius:24px;padding:48px 30px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#6f8fff24,transparent 60%),#101a2a}.cta h2{font-size:34px;margin:0 0 10px}.cta p{color:var(--muted);margin:0 auto 23px;max-width:520px;line-height:1.7}
+footer{padding:30px 0;border-top:1px solid var(--line);color:#7786a0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:65px 0 45px;gap:35px}.features{grid-template-columns:1fr 1fr}.navlinks{display:none}.cmd-content{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}h1{letter-spacing:-2px}.features{grid-template-columns:1fr}.section-head h2{font-size:29px}.cta{padding:35px 20px}.cta h2{font-size:28px}}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a class="brand" href="#"><span class="logo">Z</span><span>Zetrex <span style="color:#8da8ff">Bot ✨</span></span></a>
+  <div class="navlinks"><a href="#features">Features</a><a href="#commands">Commands</a><a href="#invite">Get started</a></div>
+  <a class="btn secondary" href="#invite">Add to Discord ↗</a>
+</nav>
+<main>
+<header class="hero wrap">
+  <div>
+    <div class="eyebrow">✦ All-in-one Discord assistant</div>
+    <h1>Your server.<br><span class="gradient">Upgraded.</span></h1>
+    <p class="lead">Meet <b>Zetrex Bot ✨</b> — a powerful toolkit for managing your community, welcoming members, running support tickets, and keeping your server active.</p>
+    <div class="actions"><a class="btn primary" href="#invite">＋ Invite Zetrex</a><a class="btn secondary" href="#features">Explore features ↓</a></div>
+    <div class="fine">Moderation · Community · Economy · Entertainment</div>
+  </div>
+  <div class="bot-card">
+    <div class="orb">✦</div><div class="status"><span class="dot"></span> Built for your community</div>
+    <h3>Zetrex Bot ✨</h3>
+    <p>One bot. Multiple tools. Make your Discord server easier to manage and more fun to use.</p>
+    <div class="mini-grid"><div class="mini"><b>🛡️</b><span>Server protection</span></div><div class="mini"><b>🎫</b><span>Support tickets</span></div><div class="mini"><b>🪙</b><span>Coin economy</span></div><div class="mini"><b>📈</b><span>Levels & XP</span></div></div>
+  </div>
+</header>
+<section id="features" class="wrap">
+  <div class="section-head"><div class="kicker">What Zetrex can do</div><h2>Everything your server needs</h2><p>Useful tools gathered in one place, with slash commands and quick text shortcuts.</p></div>
+  <div class="features">
+    <article class="feature"><div class="ico">🛡️</div><h3>Moderation</h3><p>Ban, kick, timeout, warnings, message cleanup, role management, and channel controls.</p></article>
+    <article class="feature"><div class="ico">🔰</div><h3>Server protection</h3><p>Anti-link, anti-invite, anti-spam, and custom blocked-word filters.</p></article>
+    <article class="feature"><div class="ico">👋</div><h3>Welcome system</h3><p>Configure welcome and goodbye messages, plus automatic roles for new members.</p></article>
+    <article class="feature"><div class="ico">🎫</div><h3>Ticket support</h3><p>Create support panels, choose ticket types, and let staff claim or close tickets.</p></article>
+    <article class="feature"><div class="ico">📈</div><h3>Levels & rewards</h3><p>Give members XP for activity, show rank cards, and assign level reward roles.</p></article>
+    <article class="feature"><div class="ico">🪙</div><h3>Economy & shop</h3><p>Daily coins, transfers, transaction history, custom roles, lucky boxes, and more.</p></article>
+    <article class="feature"><div class="ico">🎮</div><h3>Mini games</h3><p>Play coinflip, dice, rock-paper-scissors, 8ball, slots, and number guessing.</p></article>
+    <article class="feature"><div class="ico">🏛️</div><h3>Country builder</h3><p>Found a country, build farms and factories, grow your population, and trade resources.</p></article>
+    <article class="feature"><div class="ico">📜</div><h3>Auto logs</h3><p>Keep track of important server activity with configurable event logging.</p></article>
+  </div>
+</section>
+<section id="commands" class="wrap">
+  <div class="section-head"><div class="kicker">Command center</div><h2>Get things done quickly</h2><p>A few examples from the bot's command set. Use <code>/help</code> in Discord for the full command list.</p></div>
+  <div class="command-box">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-group="Moderation">Moderation</button><button class="tab" data-group="Community">Community</button><button class="tab" data-group="Economy">Economy</button><button class="tab" data-group="Fun">Fun</button>
+    </div>
+    <div class="cmd-content" id="cmds">
+      <div class="cmd"><code>/ban @member</code><span>Ban a member</span></div><div class="cmd"><code>/warn @member</code><span>Warn a member</span></div>
+      <div class="cmd"><code>/mute @member</code><span>Timeout a member</span></div><div class="cmd"><code>/clear 20</code><span>Bulk delete messages</span></div>
+    </div>
+  </div>
+</section>
+<section id="invite" class="wrap">
+  <div class="cta"><div class="kicker">Ready when you are</div><h2>Bring Zetrex to your server ✨</h2><p>Start building a safer, more active community with moderation, support, levels, games, and economy tools.</p><a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1583196620563161263&amp;scope=bot%20applications.commands&amp;permissions=8866461766385663" target="_blank" rel="noopener">Invite Zetrex Bot ↗</a></div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Zetrex Bot ✨. All rights reserved.</span><span>Made for Discord communities.</span></div></footer>
+<script>
+const data={
+ Moderation:[["/ban @member","Ban a member"],["/kick @member","Kick a member"],["/mute @member","Timeout a member"],["/warn @member","Warn a member"],["/clear 20","Bulk delete messages"],["/lock","Lock a channel"]],
+ Community:[["/welcome setup","Configure welcome messages"],["/ticket setup","Create a ticket panel"],["/level rank","Show your rank card"],["/level top","View the leaderboard"],["/autolog set","Choose the log channel"],["/userinfo @member","View member information"]],
+ Economy:[["z","Show your coin balance"],["z daily","Claim your daily reward"],["z @member 100","Send coins with confirmation"],["z paylog","View recent transfers"],["z shop","Browse shop items"],["z country build","Build your country"]],
+ Fun:[["/game coinflip","Flip a coin"],["/game dice","Roll a dice"],["/game rps","Rock paper scissors"],["/game 8ball","Ask the magic 8ball"],["/game slots","Play slots with coins"],["/game guess","Guess a number"]]
+};
+const tabs=document.querySelectorAll(".tab"), cmds=document.getElementById("cmds");
+tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.classList.remove("active"));t.classList.add("active");cmds.innerHTML=data[t.dataset.group].map(([c,d])=>`<div class="cmd"><code>${c}</code><span>${d}</span></div>`).join("")}));
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
